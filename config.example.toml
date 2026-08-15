@@ -1690,6 +1690,58 @@ app_secret = "your-feishu-app-secret"
 # token = "your-telegram-bot-token"
 
 # =============================================================================
+# Project: DeepSeek Harness (DSH) agent / 使用 DeepSeek Harness
+# =============================================================================
+# Drives the DeepSeek Harness SDK runtime (dsh-jsonrpc-agent) over its
+# documented JSON-RPC stdio protocol. Install the runtime with:
+#   pip install deepseek-harness-sdk
+# The binary and its default cordis.yml live inside the deepseek_harness_runtime
+# package; point `command` at the dsh-jsonrpc-agent-* binary (auto-detected
+# cordis.yml next to it) or wrap it with ssh to run on a remote host.
+# 通过 DSH SDK runtime 的 JSON-RPC stdio 协议驱动 DeepSeek Harness。
+# 安装：pip install deepseek-harness-sdk；command 指向 dsh-jsonrpc-agent-*，
+# 或用 ssh 包装以连接远程主机上的 runtime。
+
+# --- Local runtime / 本机 runtime ---
+# [[projects]]
+# name = "my-dsh-project"
+#
+# [projects.agent]
+# type = "dsh"
+#
+# [projects.agent.options]
+# work_dir = "/path/to/project"
+# # provider = "deepseek-official"        # default / 默认
+# # model = "deepseek-v4-flash"           # default / 默认
+# # max_tokens = 49152                    # optional per-request output cap
+# # session_root = "/path/to/sessions"    # DSH_SESSION_ROOT for JSONL persistence
+#
+# [projects.agent.options.env]
+# DEEPSEEK_API_KEY = "sk-..."
+# # DEEPSEEK_BASE_URL = "https://api.deepseek.com/v1"   # or any OpenAI-compatible endpoint
+# # DSH_CORDIS_CONFIG = "/path/to/cordis.yml"           # auto-detected next to the binary
+
+# --- Remote runtime over SSH / 远程主机上的 runtime ---
+# Same protocol, different launcher: the JSON-RPC traffic flows over ssh stdio,
+# so the agent runs on the GPU server while cc-connect stays local.
+# 同一协议、不同启动器：JSON-RPC 走 ssh stdio，agent 跑在远程服务器上。
+# [[projects]]
+# name = "gpu1-dsh"
+#
+# [projects.agent]
+# type = "dsh"
+#
+# [projects.agent.options]
+# work_dir = "/home/user/rollout"        # path on the REMOTE host / 远程主机上的路径
+# command = "ssh"
+# args = ["gpu1", "/opt/dsh/dsh-jsonrpc-agent-pkg-linux-x64"]
+# session_root = "/home/user/.dsh-sessions"
+#
+# [projects.agent.options.env]
+# DEEPSEEK_API_KEY = "sk-..."
+# DSH_CORDIS_CONFIG = "/opt/dsh/cordis.yml"
+
+# =============================================================================
 # Project 7: Using iFlow CLI / 项目 7：使用 iFlow CLI (uncomment to enable / 取消注释以启用)
 # =============================================================================
 # Requires: npm install -g @iflow-ai/iflow-cli
